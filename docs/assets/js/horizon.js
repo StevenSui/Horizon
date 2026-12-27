@@ -43,6 +43,14 @@
 
   /** Set up EN/中文 language toggle as a page-level control */
   function setupLanguageToggle() {
+    var zhSection = document.getElementById('lang-zh');
+    var enSection = document.getElementById('lang-en');
+    // When the site only publishes Chinese content, skip creating the toggle.
+    if (!enSection) {
+      if (zhSection) zhSection.classList.remove('hidden');
+      return;
+    }
+
     // Create toggle buttons
     var toggle = document.createElement('div');
     toggle.className = 'lang-toggle';
